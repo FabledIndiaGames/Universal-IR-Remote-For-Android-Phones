@@ -1,11 +1,9 @@
 # Universal Remote v1 (URv1)
 
-Offline Android universal remote for phones with a **built-in IR blaster**.
-No accounts, no network, no tracking — one permission (`TRANSMIT_IR`), everything else stays on your device.
+Offline IR Universal Remote for Android phones with **built-in IR blaster**.
+No accounts, no network, no tracking, one permission (`TRANSMIT_IR`), everything else stays on your device.
 
-> Audio-jack path: the 3.5 mm audio-jack IR mod (send + learn) lives in the
-> full Gradle edition of this project. This repo is the lightweight blaster
-> edition: pure Java, no Gradle, no Kotlin — build it with bare SDK tools.
+> Also with Audio-jack trick: the 3.5 mm audio-jack IR mod (send + learn).
 
 ## Features
 
@@ -39,21 +37,16 @@ buttons are added.
 
 ## Requirements
 
-- Android 5.0+ (API 21) with an IR blaster / Consumer IR. Test device:
-  Redmi Note 10 Pro. No-IR phones show `NO IR` and every other feature
-  still opens (nothing crashes).
+- Android 5.0+ (API 21) with an IR blaster / Consumer IR built-in sensor.
+  No-IR phones show `NO IR`.
 - To build: Linux, JDK 17, Android SDK cmdline-tools with
   `platform-tools`, `platforms;android-34`, `build-tools;35.0.0`
   (or newer — the script auto-picks the newest installed).
 
 ## Install (prebuilt APK)
 
-Copy `vetted-ir.apk` (renamed `urv1.apk` per release) to the phone, tap it,
-allow unknown apps. Or via USB debugging:
-
-```bash
-adb install -r urv1.apk
-```
+Copy `vetted-ir.apk` or `urv1.apk` to the phone, tap it to install,
+allow unknown apps.
 
 ## Build from source
 
@@ -97,8 +90,8 @@ build.sh                     universal location-free build script
 
 ## Contributing
 
-Signal tables must come from captured remotes (Flipper-IRDB, IRremoteESP8266,
-or your own captures) or published protocol standards — cite the source in
+Help contribute, signal tables must come from captured remotes (Flipper-IRDB, IRremoteESP8266,
+or your own captures) or published protocol standards, cite the source in
 a code comment. Captures for missing buttons (especially digits/nav for
 TCL-clone, Xiaomi, Sharp, Haier) are the most valuable contribution:
 brand + model + which sweep number worked.
@@ -113,4 +106,11 @@ community Flipper-IRDB project (see code comments for exact files).
 
 - [Flipper-IRDB](https://github.com/Lucaslhm/Flipper-IRDB) — captured remote database
 - [IRremoteESP8266](https://github.com/crankyoldgit/IRremoteESP8266) — protocol reference
-- Xiaomi Mi Remote open-source captures — sweep ordering reference
+
+DIY 3.5mm IR blaster sensor:
+
+## How to Make an IR Blaster
+Instructables — How to Make an IR Blaster (6 steps, pictures)
+https://www.instructables.com/How-to-Make-an-IR-Blaster/
+https://fzware.com/diy-audio-jack-ir-blaster.html
+https://techgf.com/how-to-make-ir-blaster-for-phone-turn-any-mobile-into-a-remote/
