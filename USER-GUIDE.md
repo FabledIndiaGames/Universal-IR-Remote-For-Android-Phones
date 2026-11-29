@@ -99,3 +99,39 @@ information, not an error.
   history are kept (same signature).
 - Remove: long-press the icon → Uninstall. Your key (if you built it
   yourself) is yours to keep offline.
+
+## 10. 3.5 mm audio-jack IR mod (phones WITHOUT a blaster)
+
+Our app drives the mod with a 19 kHz carrier in stereo anti-phase at max
+volume (left channel = inverted right channel), so the LEDs wire BETWEEN
+the left and right poles — not to ground. Learning back uses the mic pin.
+Jack support lives in the full (Gradle) edition of the app; the minimal
+blaster build does not include it yet.
+
+Parts: 2x 940 nm IR LEDs (e.g. TSAL6400), 2x 47-100 ohm resistors
+(47 = stronger, 100 = gentler on the phone amp), one 4-pole (TRRS) 3.5 mm
+plug, short cable, heat-shrink.
+
+Wiring (CTIA pinout — standard Android: tip = left, first ring = right,
+second ring = ground, sleeve = mic):
+- Solder the two LEDs antiparallel (anode of one to cathode of the other,
+both ends), one resistor on each end.
+- One end goes to tip (LEFT), the other to ring-1 (RIGHT). Ground and mic
+pins stay empty for send-only.
+- Insulate everything; the LEDs must point at the device, ~3 m max range.
+
+Use: plug in, set media volume to MAX (the app also forces max), pick
+brand, send. Anti-phase drive means one LED fires on each half-wave.
+
+Learn-back (optional, advanced): a VS1838B/TSOP4838 receiver module on
+separate 3 V power (2x AA), its output through a 10 uF capacitor and a
+10k/2.2k divider into the mic pin (sleeve) + ground. Point the target
+remote at the module, tap Learn in the app.
+
+Video build guide: I can't verify a specific link from here, so search
+YouTube for `DIY IR blaster 3.5mm jack two LEDs` — pick a video that
+shows TWO infrared LEDs wired between left and right (not to ground),
+driven by a phone playing a signal at full volume. That is the circuit
+above; single-LED-to-ground builds are weaker and won't match this app.
+Paste any candidate link back here and I will vet it against our wiring
+before you solder.
